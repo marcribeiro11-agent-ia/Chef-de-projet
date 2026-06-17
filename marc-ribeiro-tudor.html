@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marc Ribeiro — Candidature Tudor</title>
+  <style>
+    :root {
+      --red: #C8102E;
+      --black: #0C0C0C;
+      --dark: #161616;
+      --grey: #888888;
+      --light: #CCCCCC;
+      --white: #FFFFFF;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 8vw;
+      position: relative;
+      border-bottom: 1px solid #222;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(200,16,46,0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 32px;
+      font-weight: 600;
+    }
+
+    .hero-name {
+      font-size: clamp(52px, 8vw, 110px);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    .hero-name span {
+      display: block;
+      color: var(--red);
+    }
+
+    .hero-line {
+      width: 60px;
+      height: 2px;
+      background: var(--red);
+      margin-bottom: 32px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(16px, 2.5vw, 22px);
+      color: var(--light);
+      max-width: 560px;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .hero-tagline strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 8vw;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--grey);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-scroll::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--grey);
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      padding: 100px 8vw;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 48px;
+      font-weight: 700;
+    }
+
+    /* ─── MANIFESTO ─── */
+    .manifesto-text {
+      font-size: clamp(22px, 3.5vw, 42px);
+      font-weight: 700;
+      line-height: 1.25;
+      max-width: 860px;
+      letter-spacing: -0.5px;
+    }
+
+    .manifesto-text em {
+      color: var(--red);
+      font-style: normal;
+    }
+
+    /* ─── STORY ─── */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .story-title {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    .story-body p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--light);
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+
+    .story-body p strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    /* ─── TIMELINE ─── */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--red), transparent);
+    }
+
+    .tl-item {
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -37px; top: 8px;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 2px solid var(--black);
+      outline: 1px solid var(--red);
+    }
+
+    .tl-date {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .tl-role {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .tl-company {
+      font-size: 13px;
+      color: var(--grey);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .tl-desc {
+      font-size: 15px;
+      color: var(--light);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* ─── WHAT I BRING ─── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2px;
+    }
+
+    .skill-block {
+      background: var(--dark);
+      padding: 40px 36px;
+      border-top: 2px solid var(--red);
+      transition: background 0.2s;
+    }
+
+    .skill-block:hover {
+      background: #1e1e1e;
+    }
+
+    .skill-number {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--red);
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .skill-title {
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    .skill-desc {
+      font-size: 14px;
+      color: var(--light);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ─── IDEAS ─── */
+    .ideas-intro {
+      max-width: 640px;
+      margin-bottom: 72px;
+    }
+
+    .ideas-intro p {
+      font-size: clamp(18px, 2.5vw, 26px);
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    .ideas-intro span {
+      font-size: 14px;
+      color: var(--grey);
+      font-weight: 300;
+      letter-spacing: 0.3px;
+    }
+
+    .ideas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    @media (max-width: 900px) {
+      .ideas-grid { grid-template-columns: 1fr; }
+    }
+
+    .idea-block {
+      background: var(--dark);
+      padding: 48px 40px;
+      border-top: 2px solid #2a2a2a;
+      position: relative;
+      transition: border-color 0.3s;
+    }
+
+    .idea-block:hover {
+      border-top-color: var(--red);
+    }
+
+    .idea-num {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .idea-name {
+      font-size: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+
+    .idea-subtitle {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    .idea-desc {
+      font-size: 15px;
+      color: var(--light);
+      line-height: 1.75;
+      font-weight: 300;
+      margin-bottom: 28px;
+    }
+
+    .idea-why {
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      color: var(--grey);
+      border-top: 1px solid #2a2a2a;
+      padding-top: 20px;
+      line-height: 1.6;
+    }
+
+    .idea-why strong {
+      color: var(--red);
+      font-weight: 600;
+      display: block;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    /* ─── WHY TUDOR ─── */
+    .why-tudor {
+      background: var(--dark);
+    }
+
+    .why-inner {
+      max-width: 760px;
+    }
+
+    .why-quote {
+      font-size: clamp(20px, 3vw, 32px);
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 40px;
+      color: var(--white);
+    }
+
+    .why-quote em {
+      color: var(--red);
+      font-style: normal;
+    }
+
+    .why-body {
+      font-size: 16px;
+      color: var(--light);
+      line-height: 1.85;
+      font-weight: 300;
+    }
+
+    .why-body strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    /* ─── CONTACT ─── */
+    .contact {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .contact-left h2 {
+      font-size: clamp(36px, 5vw, 72px);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 32px;
+    }
+
+    .contact-left h2 span { color: var(--red); }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .contact-item-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--grey);
+      width: 80px;
+      font-weight: 700;
+    }
+
+    .contact-item-value {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    .contact-right {
+      text-align: right;
+    }
+
+    .born-to-dare {
+      font-size: 11px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+
+    .shield {
+      font-size: 80px;
+      line-height: 1;
+      color: #1e1e1e;
+      margin-top: 8px;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(12,12,12,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .nav-logo {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .nav-logo span { color: var(--red); }
+
+    .nav-tag {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .story-grid { grid-template-columns: 1fr; gap: 40px; }
+      .contact { flex-direction: column; align-items: flex-start; }
+      .contact-right { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Marc <span>Ribeiro</span></div>
+  <div class="nav-tag">Candidature &mdash; Chargé de Projets</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Candidature spontanée &mdash; Retail Detail</div>
+  <h1 class="hero-name">
+    Marc
+    <span>Ribeiro.</span>
+  </h1>
+  <div class="hero-line"></div>
+  <p class="hero-tagline">
+    Je ne cherche pas un emploi.<br>
+    <strong>Je cherche mon emploi.</strong><br>
+    Je crois que c'est ici.
+  </p>
+  <div class="hero-scroll">Défiler</div>
+</section>
+
+<!-- MANIFESTO -->
+<section>
+  <div class="section-label">01 &mdash; Manifeste</div>
+  <p class="manifesto-text">
+    Tudor, ce n'est pas juste une montre.<br>
+    C'est un choix. Celui de <em>ne pas faire comme tout le monde.</em><br>
+    De préférer la substance au prestige.<br>
+    L'audace à la conformité.<br><br>
+    Ce choix-là, <em>je le fais tous les jours.</em>
+  </p>
+</section>
+
+<!-- STORY -->
+<section>
+  <div class="section-label">02 &mdash; Mon parcours</div>
+  <div class="story-grid">
+    <div>
+      <h2 class="story-title">Un profil<br>atypique.<br>Une force.</h2>
+      <div class="story-body">
+        <p>Électricien de formation, <strong>chef de projet pendant 5 ans sur un mandat exclusif Swisscom</strong>, puis conseiller commercial chez AXA. J'ai traversé des univers très différents.</p>
+        <p>Ce que j'ai appris ? Livrer un projet dans les délais, <strong>ça ne tient pas à un diplôme.</strong> Ça tient à la capacité de comprendre les gens, d'anticiper leurs besoins et de garder le cap quand ça se complique.</p>
+        <p>Je suis quelqu'un qui <strong>apprend vite quand il est passionné.</strong> Et Tudor me passionne.</p>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">2024 &mdash; Aujourd'hui</div>
+        <div class="tl-role">Conseiller Commercial</div>
+        <div class="tl-company">AXA Assurances &mdash; Genève</div>
+        <div class="tl-desc">Développement et gestion d'un portefeuille clients privés et PME. Certification AFA obtenue. Conseil multibranche, prospection autonome.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2019 &mdash; 2024</div>
+        <div class="tl-role">Building Manager &mdash; Chef de Projet</div>
+        <div class="tl-company">ISS Facility Services &mdash; Mandat Swisscom</div>
+        <div class="tl-desc">Pilotage multi-sites sur l'ensemble des centres de communication Swisscom à Genève. Supervision d'équipes, coordination prestataires, interface client direct.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2015 &mdash; 2018</div>
+        <div class="tl-role">Chef de Chantier</div>
+        <div class="tl-company">ELTOP SA &mdash; Genève</div>
+        <div class="tl-desc">Gestion des interventions et coordination des équipes techniques sur chantier.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2011 &mdash; 2015</div>
+        <div class="tl-role">CFC Installateur Électricien</div>
+        <div class="tl-company">Formation fédérale</div>
+        <div class="tl-desc">Formation professionnelle complète, rigueur et précision technique.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section style="padding-bottom: 0;">
+  <div class="section-label">03 &mdash; Ce que j'apporte</div>
+</section>
+<div class="skills-grid">
+  <div class="skill-block">
+    <div class="skill-number">01</div>
+    <div class="skill-title">Coordination<br>de projets</div>
+    <div class="skill-desc">De l'idée à la livraison. J'ai piloté des projets complexes en multi-sites, avec plusieurs prestataires, des délais serrés — et je les ai livrés.</div>
+  </div>
+  <div class="skill-block">
+    <div class="skill-number">02</div>
+    <div class="skill-title">Sensibilité<br>créative</div>
+    <div class="skill-desc">De la retouche photo dans l'enfance à la création de logos et d'identités visuelles complètes pour des amis et des projets — en passant par des sites web. Une progression naturelle, autodidacte, guidée par l'œil avant les outils.</div>
+  </div>
+  <div class="skill-block">
+    <div class="skill-number">03</div>
+    <div class="skill-title">Empathie<br>radicale</div>
+    <div class="skill-desc">Je sens ce dont les gens ont besoin avant qu'ils le formulent. C'est ce qui m'a rendu efficace dans la vente — et ce qui fait un bon chef de projet.</div>
+  </div>
+  <div class="skill-block">
+    <div class="skill-number">04</div>
+    <div class="skill-title">Curiosité<br>digitale</div>
+    <div class="skill-desc">Passionné par l'IA et les nouvelles technologies. Je cherche toujours comment faire mieux, plus vite, différemment — avec les bons outils.</div>
+  </div>
+</div>
+<div style="border-bottom: 1px solid #1a1a1a; margin-bottom: 0;"></div>
+
+<!-- IDEAS -->
+<section>
+  <div class="section-label">04 &mdash; Trois idées. Pour commencer.</div>
+  <div class="ideas-intro">
+    <p>Avant même notre première rencontre,<br>je voulais vous montrer <em style="color:var(--red);font-style:normal;">comment je pense.</em></p>
+    <span>Trois concepts d'objets promotionnels. Simples. Précis. Pour ceux qui savent.</span>
+  </div>
+  <div class="ideas-grid">
+    <div class="idea-block">
+      <div class="idea-num">Concept 01</div>
+      <div class="idea-name">Snowflake</div>
+      <div class="idea-subtitle">Porte-clé &mdash; Acier brossé</div>
+      <div class="idea-desc">
+        Une réplique miniature des aiguilles flocon emblématiques de la Black Bay. En acier brossé, montée sur anneau massif. Aucune inscription superflue — juste la forme. Celui qui la reconnaît sait.
+      </div>
+      <div class="idea-why">
+        <strong>Pourquoi ça marche</strong>
+        C'est un objet pour initiés. Le collectionneur qui le voit dans la main d'un inconnu sourit. Il n'a pas besoin d'explication — et c'est exactement ça, l'ADN Tudor.
+      </div>
+    </div>
+    <div class="idea-block">
+      <div class="idea-num">Concept 02</div>
+      <div class="idea-name">Born to Dare</div>
+      <div class="idea-subtitle">Jeu de cartes &mdash; Édition limitée</div>
+      <div class="idea-desc">
+        52 cartes. Noir profond, rouge Tudor. Le bouclier au dos. Les quatre couleurs représentent les quatre univers de la maison : mer, montagne, sport, ville. Un objet qu'on garde, qu'on montre, qu'on offre.
+      </div>
+      <div class="idea-why">
+        <strong>Pourquoi ça marche</strong>
+        Collectible par nature. Chaque édition peut changer — ambassadeur, collection, saison. Un goodie qui se décline à l'infini et crée de l'attente à chaque sortie.
+      </div>
+    </div>
+    <div class="idea-block">
+      <div class="idea-num">Concept 03</div>
+      <div class="idea-name">1926</div>
+      <div class="idea-subtitle">Bougie de maison &mdash; Édition prestige</div>
+      <div class="idea-desc">
+        Cuir froid. Bois de cèdre. Métal brossé. Un parfum qui évoque l'atelier, la précision, la matière. Dans un verre sérigraphié avec la date de fondation — rien d'autre. Sobre. Définitif.
+      </div>
+      <div class="idea-why">
+        <strong>Pourquoi ça marche</strong>
+        Un cadeau d'achat qui reste sur le bureau des années. Chaque fois que quelqu'un le voit, il demande. C'est une conversation sur Tudor qui commence sans effort.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY TUDOR -->
+<section class="why-tudor">
+  <div class="section-label">05 &mdash; Pourquoi Tudor</div>
+  <div class="why-inner">
+    <p class="why-quote">
+      "Vous êtes l'histoire, la stabilité et le prestige.<br>
+      Mais vous êtes aussi <em>la jeunesse, l'audace et le futur.</em><br>
+      Vous êtes Tudor."
+    </p>
+    <p class="why-body">
+      Je ne veux pas travailler pour une marque que je respecte.<br>
+      Je veux travailler pour une marque que je <strong>ressens</strong>.<br><br>
+      Tudor, c'est la marque qui dit : <strong>tu n'as pas besoin d'être parfait pour être légitime.</strong>
+      Tu as besoin d'être vrai. D'oser. De livrer.<br><br>
+      C'est exactement ce que je suis.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section>
+  <div class="section-label">06 &mdash; Prendre contact</div>
+  <div class="contact">
+    <div class="contact-left">
+      <h2>Born to<br><span>Deliver.</span></h2>
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="contact-item-label">Téléphone</span>
+          <span class="contact-item-value">076 430 75 64</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Email</span>
+          <span class="contact-item-value">marc.ribeiro11@gmail.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Localité</span>
+          <span class="contact-item-value">Châtelaine, Genève</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">LinkedIn</span>
+          <span class="contact-item-value">linkedin.com/in/marcribeiro</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="born-to-dare">Genève, 2026</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
